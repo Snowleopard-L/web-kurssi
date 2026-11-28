@@ -19,7 +19,7 @@ const lista = document.getElementById("harjoituslista");
 const tila = document.getElementById("tila");
 
 function naytaLista(taulukko) {
-    lista.innerHTML = "";
+    lista.innerHTML = "";   
     tila.textContent = "Näytetään " + taulukko.length + " / " + harjoitukset.length;
 
     if (taulukko.length === 0) {
@@ -27,6 +27,7 @@ function naytaLista(taulukko) {
         p.textContent = "Ei tuloksia.";
         lista.appendChild(p);
     }
+    
 
 
     taulukko.forEach(function (harjoitus) {
@@ -36,10 +37,14 @@ function naytaLista(taulukko) {
 
     });
 }
-naytaLista(harjoitukset)
+if (lista) {
+    naytaLista(harjoitukset);
+}
 
 const hakukentta = document.getElementById("haku");
 
+
+if (hakukentta){
 hakukentta.addEventListener("input", function () {
     const hakusana = hakukentta.value.toLowerCase();
 
@@ -50,6 +55,7 @@ hakukentta.addEventListener("input", function () {
 
     naytaLista(tulokset)
 });
+}
 
 
 const lomake = document.getElementById("ilmoittautumislomake");
@@ -59,7 +65,7 @@ const sukunimi = document.getElementById("lname");
 const sahkoposti = document.getElementById("email");
 const joukkue = document.getElementById("joukkue");
 
-
+if (lomake){
 lomake.addEventListener("submit", function (event) {
     event.preventDefault();
     msg.textContent = "";
@@ -93,10 +99,11 @@ lomake.addEventListener("submit", function (event) {
     msg.className = "onnistui"
     localStorage.setItem("ilmoittautunut", etunimi.value.trim());
 });
+}
 
 const tallennettu = localStorage.getItem("ilmoittautunut");
 
-if (tallennettu) {
+if (tallennettu && msg) {
     msg.textContent = "Tervetuloa takaisin, " + tallennettu;
     msg.className = "onnistui"
 }
