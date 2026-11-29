@@ -30,6 +30,11 @@ header h1 {
     letter-spacing: 3px;
 }
 
+.taulukkoPV{
+    overflow-x: auto;
+}
+
+
 #message.virhe {
     color: red;
 }
