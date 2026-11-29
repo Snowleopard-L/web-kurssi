@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harjoitukset- Lapuan Lepakot</title>
+    <title>Harjoitukset - Lapuan Lepakot</title>
     <link rel="stylesheet" href="style.css">
     <script src="form.js" defer></script>
 </head>
@@ -27,46 +27,10 @@
             <h2>Harjoitusajat</h2>
             <label for="haku">Hae harjoitusta:</label>
             <input type="text" id="haku" placeholder="Kirjoita joukkueen nimi..">
-            <p id="tila"></p>
+            <p id="tila" role="status"></p>
             <div id="harjoituslista"></div>
         </section>
         
-        <section id="ilmoittautuminen">
-            <h2>Tule mukaan kokeilemaan!</h2>
-
-            <p>
-                Ilmoittaudu maksuttomaan kokeiluharjoitukseen.
-                Aikaisempaa kokemusta ei tarvita!
-            </p>
-            <button type ="button" popovertarget="info">lisätietoa kokeilusta</button>
-            <div id="info" popover>
-                <p>Ensimmäinen kokeiluharjoitus on maksuton</p>
-            </div>
-
-            <form id="ilmoittautumislomake" novalidate>
-                
-                <label for="fname">Etunimi:</label>
-                <input type="text" id="fname" name="fname" required>
-
-                <label for="lname">Sukunimi:</label>
-                <input type="text" id="lname" name="lname" required>
-
-                <label for="email">Sähköposti:</label>
-                <input type="email" id="email" name="email" required>
-
-                <label for="joukkue">Mihin joukkueeseen haluat?</label>
-                <select id="joukkue" name="joukkue" required>
-                    <option value="">Valitse joukkue</option>
-                    <option value="juniorit">Juniorit</option>
-                    <option value="miehet">Miehet</option>
-                    <option value="naiset">Naiset</option>
-                </select>
-
-                <button type="submit">Ilmoittaudu</button>
-                <div id="message"></div>
-
-            </form>
-        </section>
 
     </main>
 

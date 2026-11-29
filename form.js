@@ -61,41 +61,66 @@ hakukentta.addEventListener("input", function () {
 const lomake = document.getElementById("ilmoittautumislomake");
 const msg = document.getElementById("message");
 const etunimi = document.getElementById("fname");
+const puuttuvaEtunimi = document.getElementById("fname-virhe");
 const sukunimi = document.getElementById("lname");
+const puuttuvaSukunimi = document.getElementById("lname-virhe");
 const sahkoposti = document.getElementById("email");
+const puuttuvaSahkoposti = document.getElementById("email-virhe")
 const joukkue = document.getElementById("joukkue");
+const puuttuvaJoukkue = document.getElementById("joukkue-virhe")
 
 if (lomake){
 lomake.addEventListener("submit", function (event) {
     event.preventDefault();
     msg.textContent = "";
+    puuttuvaEtunimi.textContent = "";
+    puuttuvaSukunimi.textContent = "";
+    puuttuvaSahkoposti.textContent ="";
+    puuttuvaJoukkue.textContent = "";
+
+    etunimi.removeAttribute('aria-invalid');
+    sukunimi.removeAttribute('aria-invalid');
+    sahkoposti.removeAttribute('aria-invalid');
+    joukkue.removeAttribute('aria-invalid');
+
+
     if (etunimi.value.trim() === "") {
-        msg.textContent = "Etunimi puuttuu";
-        msg.className = "virhe"
-        return;
-    }
+    puuttuvaEtunimi.textContent = "Etunimi puuttuu";
+    etunimi.setAttribute('aria-invalid', 'true');
+    etunimi.focus();
+    msg.className = "virhe";
+    return;
+}
     if (sukunimi.value.trim() === "") {
-        msg.textContent = "Sukunimi puuttuu";
-        msg.className = "virhe"
-        return;
+    puuttuvaSukunimi.textContent = "Sukunimi puuttuu";
+    sukunimi.setAttribute('aria-invalid', 'true');
+    sukunimi.focus();
+    msg.className = "virhe"
+    return;
     }
     if (sahkoposti.value.trim() === "") {
-        msg.textContent = "Sähköposti puuttuu";
+        puuttuvaSahkoposti.textContent = "Sähköposti puuttuu";
+        sahkoposti.setAttribute('aria-invalid', 'true');
+        sahkoposti.focus();
         msg.className = "virhe"
         return;
 
     }
     if (!sahkoposti.value.includes("@",) || !sahkoposti.value.includes(".")) {
-        msg.textContent = "Sähköposti on väärä";
+        puuttuvaSahkoposti.textContent = "Sähköposti osoitteesta puuttuu @ tai . ";
+        sahkoposti.setAttribute('aria-invalid', 'true');
+        sahkoposti.focus();
         msg.className = "virhe"
         return;
     }
     if (joukkue.value.trim() === "") {
-        msg.textContent = "Valitse joukkue";
+        puuttuvaJoukkue.textContent = "Joukkue pitää valita";
+        joukkue.setAttribute('aria-invalid', 'true');
+        joukkue.focus();
         msg.className = "virhe"
         return;
     }
-    msg.textContent = "Ilmoittautuminen onnistui!";
+    msg.textContent = `Kiitos ${etunimi.value.trim()} ${sukunimi.value.trim()} ilmoittautumisestasi!`;
     msg.className = "onnistui"
     localStorage.setItem("ilmoittautunut", etunimi.value.trim());
 });

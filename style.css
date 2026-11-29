@@ -36,6 +36,10 @@ header h1 {
 #message.onnistui {
     color: #1f3d2b;
 }
+
+#fname-virhe, #joukkue-virhe, #lname-virhe, #email-virhe{
+    color: red;
+}
 .container {
   position: relative;
   width: 100%;
