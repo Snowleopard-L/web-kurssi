@@ -1,26 +1,42 @@
 
+
+:root {
+    --teksti: #1f3d2b;
+    --kulta: #c8902e;
+    --tausta: #f7f3e8;
+    --fontti: sans-serif;
+    --valit: 25px;
+    --pinta: white;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --teksti: #f7f3e8;
+        --tausta: #14211a;
+        --pinta: #1f3d2b;
+    }
+}
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-color: #f7f3e8;
-    color: #1f3d2b;
-    font-family:sans-serif;
+    background-color: var(--tausta);
+    color: var(--teksti);
+    font-family:var(--fontti);
 }
 #ensimmainen {
     text-decoration: none;
-    color: #f7f3e8;
+    color: var(--tausta);
     
 }
 #ensimmainen:hover{
-    color: #c8902e;
+    color: var(--kulta);
 }
 header {
-    background-color: #1f3d2b;
-    color: #f7f3e8;
-    padding: 25px;
+    background-color: var(--teksti);
+    color: var(--tausta);
+    padding: var(--valit);
     text-align: center;
 }
 
@@ -39,7 +55,7 @@ header h1 {
     color: red;
 }
 #message.onnistui {
-    color: #1f3d2b;
+    color: var(--teksti);
 }
 
 #fname-virhe, #joukkue-virhe, #lname-virhe, #email-virhe{
@@ -60,37 +76,37 @@ header h1 {
 nav {
     display: flex;
     justify-content: center;
-    column-gap: 25px;
+    column-gap: var(--valit);
     flex-wrap: wrap;
 }
 
 nav a {
-    color: #f7f3e8;
+    color: var(--tausta);
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #c8902e;
+    color: var(--kulta);
 }
 
 
 main {
     max-width: 1000px;
     margin: auto;
-    padding: 25px;
+    padding: var(--valit);
 }
 
 section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
+    background-color: var(--pinta);
+    padding: var(--valit);
+    margin-bottom: var(--valit);
     border-radius: 10px;
 }
 
 section h2 {
-    color: #1f3d2b;
-    border-bottom: 3px solid #c8902e;
+    color: var(--teksti);
+    border-bottom: 3px solid var(--kulta);
     padding-bottom: 10px;
 }
 
@@ -100,8 +116,8 @@ table {
 }
 
 th {
-    background-color: #1f3d2b;
-    color: #f7f3e8;
+    background-color: var(--teksti);
+    color: var(--tausta);
 }
 
 td, th {
@@ -125,8 +141,8 @@ form input, form select {
 }
 
 form button {
-    background-color: #1f3d2b;
-    color: #f7f3e8;
+    background-color: var(--teksti);
+    color: var(--tausta);
     padding: 14px;
     border: none;
     border-radius: 5px;
@@ -136,12 +152,12 @@ form button {
 }
 
 form button:hover {
-    background-color: #c8902e;
-    color: #1f3d2b;
+    background-color: var(--kulta);
+    color: var(--teksti);
 }
 footer {
-    background-color: #1f3d2b;
-    color: #f7f3e8;
+    background-color: var(--teksti);
+    color: var(--tausta);
     text-align: center;
     padding: 20px;
 }
