@@ -1,11 +1,12 @@
 
-
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tulevat ottelut - Lapuan Lepakot</title>
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="icon" type="image/webp" href="snow-leopard-120.webp">
     <link rel="stylesheet" href="style.css">
     <script src="form.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
     </nav>
 
     </header>
-   
+
     <main>
 <section id="ottelut">
     <h2>Tulevat ottelut</h2>
@@ -36,14 +37,14 @@
                 </tr>
 
                 <tr>
-                    <td>15.11.2026</td>
+                    <td>20.12.2026</td>
                     <td>Miehet</td>
                     <td>Seinäjoki SB</td>
                     <td>Lapua</td>
                 </tr>
 
                 <tr>
-                    <td>21.11.2026</td>
+                    <td>22.12.2026</td>
                     <td>Naiset</td>
                     <td>Esimerkkijoukkue</td>
                     <td>Seinäjoki</td>
@@ -59,13 +60,19 @@
                 Ilmoittaudu maksuttomaan kokeiluharjoitukseen.
                 Aikaisempaa kokemusta ei tarvita!
             </p>
+
+            <p>
+                Jos lomake ei toimi, voit ilmoittautua ottamalla yhteyttä
+                seuran yhteyshenkilöön Jari Hietalaan (Lapuan Lepakot ry).
+            </p>
+
             <button type="button" popovertarget="info">lisätietoa kokeilusta</button>
             <div id="info" popover>
                 <p>Ensimmäinen kokeiluharjoitus on maksuton</p>
             </div>
 
-            <form id="ilmoittautumislomake" novalidate>
-                
+            <form id="ilmoittautumislomake" class="vain-js" novalidate>
+
                 <label for="fname">Etunimi:</label>
                 <input type="text" id="fname" name="fname" required aria-describedby="fname-virhe">
                 <span id="fname-virhe"></span>
@@ -102,12 +109,3 @@
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
