@@ -1,60 +1,177 @@
-const harjoitukset = [
-    {
-        joukkue: "Juniorit",
-        paiva: "Tiistai",
-        aika: "17:00–18:30"
-    },
-    {
-        joukkue: "Miehet",
-        paiva: "Keskiviikko",
-        aika: "19:00–20:30"
-    },
-    {
-        joukkue: "Naiset",
-        paiva: "Torstai",
-        aika: "18:00–19:30"
-    }
-];
+const API = "https://vectorsigma.org/briefer/api/v1";
+const ASIAKAS = 2;
+
 const lista = document.getElementById("harjoituslista");
 const tila = document.getElementById("tila");
-
-function naytaLista(taulukko) {
-    lista.innerHTML = "";   
-    tila.textContent = "Näytetään " + taulukko.length + " / " + harjoitukset.length;
-
-    if (taulukko.length === 0) {
-        const p = document.createElement("p");
-        p.textContent = "Ei tuloksia.";
-        lista.appendChild(p);
-    }
-    
-
-
-    taulukko.forEach(function (harjoitus) {
-        const p = document.createElement("p");
-        p.textContent = harjoitus.joukkue + " - " + harjoitus.paiva + " " + harjoitus.aika;
-        lista.appendChild(p);
-
-    });
-}
-if (lista) {
-    naytaLista(harjoitukset);
-}
-
 const hakukentta = document.getElementById("haku");
+const lisaaNappi = document.getElementById("lisaa");
 
+function odota(ms) {
+    return new Promise(function (valmis) { setTimeout(valmis, ms); });
+}
 
-if (hakukentta){
-hakukentta.addEventListener("input", function () {
-    const hakusana = hakukentta.value.toLowerCase();
+async function haeJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+        const virhe = new Error("HTTP " + res.status);
+        virhe.status = res.status;
+        virhe.retryAfter = Number(res.headers.get("Retry-After")) || 3;
+        throw virhe;
+    }
+    return res.json();
+}
+async function haeUudelleenyrityksella(url, tilaElementti, yritykset = 3) {
+    for (let yritys = 1; ; yritys++) {
+        try {
+            return await haeJSON(url);
+        } catch (virhe) {
+            if (virhe.status !== 429 || yritys === yritykset) {
+                throw virhe;
+            }
+            tilaElementti.textContent =
+                "Palvelin on kiireinen. Yritetään uudelleen " + virhe.retryAfter + " s kuluttua…";
+            await odota(virhe.retryAfter * 1000);
+        }
+    }
+}
 
-    const tulokset = harjoitukset.filter(function (harjoitus) {
+if (lista) {
+    let kaikki = [];
+    let seuraava = null;
+    let kokonaismaara = 0;
 
-        return harjoitus.joukkue.toLowerCase().includes(hakusana);
+    function rakennaOsoite(cursor) {
+        const url = new URL(API + "/items");
+        url.searchParams.set("customer", ASIAKAS);
+        url.searchParams.set("lang", "fi");
+        if (cursor) {
+            url.searchParams.set("cursor", cursor);
+        }
+        return url;
+    }
+
+    function luoKortti(ottelu) {
+        const kortti = document.createElement("article");
+        kortti.className = "kortti";
+
+        const otsikko = document.createElement("h3");
+        otsikko.textContent = (ottelu.team ?? "Joukkue") + " – " + (ottelu.opponent ?? "vastustaja avoin");
+
+        const aika = document.createElement("p");
+        const paiva = ottelu.date
+            ? new Date(ottelu.date + "T12:00").toLocaleDateString("fi-FI")
+            : "Päivämäärä avoin";
+        aika.textContent = paiva + (ottelu.time ? " klo " + ottelu.time : "");
+
+        const paikka = document.createElement("p");
+        let paikkaTeksti = ottelu.venue ?? "Paikka avoin";
+        if (ottelu.home != null) {
+            paikkaTeksti += ottelu.home ? " (kotiottelu)" : " (vierasottelu)";
+        }
+        paikka.textContent = paikkaTeksti;
+
+        const tulos = document.createElement("p");
+        if (ottelu.result == null) {
+            tulos.textContent = "Tulosta ei vielä ilmoitettu";
+        } else {
+            let teksti = "Tulos: " + ottelu.result;
+            if (ottelu.periods && ottelu.periods.length > 0) {
+                teksti += " (" + ottelu.periods.join(", ") + ")";
+            }
+            tulos.textContent = teksti;
+        }
+
+        kortti.append(otsikko, aika, paikka, tulos);
+        return kortti;
+    }
+
+    function paivita() {
+        const hakusana = hakukentta ? hakukentta.value.toLowerCase() : "";
+        const naytettavat = kaikki.filter(function (ottelu) {
+            const teksti = [ottelu.team, ottelu.opponent, ottelu.venue].join(" ").toLowerCase();
+            return teksti.includes(hakusana);
+        });
+
+        lista.textContent = "";
+        naytettavat.forEach(function (ottelu) {
+            lista.appendChild(luoKortti(ottelu));
+        });
+
+        if (kaikki.length === 0 && !seuraava) {
+            tila.textContent = "Otteluita ei löytynyt.";
+        } else if (naytettavat.length === 0) {
+            tila.textContent = "Haulla ei löytynyt mitään ladatuista otteluista.";
+        } else {
+            tila.textContent = "Näytetään " + naytettavat.length + " / " + kokonaismaara + ".";
+        }
+
+        tila.className = "";
+        lisaaNappi.textContent = "Näytä lisää";
+        lisaaNappi.hidden = seuraava === null;
+    }
+
+    async function lataa(cursor) {
+        lista.setAttribute("aria-busy", "true");
+        lisaaNappi.disabled = true;
+        tila.textContent = "Ladataan otteluita…";
+        tila.className = "";
+        try {
+            const sivu = await haeUudelleenyrityksella(rakennaOsoite(cursor), tila);
+            kaikki = kaikki.concat(sivu.items ?? []);
+            seuraava = sivu.next ?? null;
+            kokonaismaara = sivu.total ?? kaikki.length;
+            paivita();
+        } catch (virhe) {
+            tila.textContent = "Otteluita ei voitu ladata. Tarkista yhteys ja yritä uudelleen.";
+            tila.className = "virhe";
+            lisaaNappi.textContent = "Yritä uudelleen";
+            lisaaNappi.hidden = false;
+        } finally {
+            lista.removeAttribute("aria-busy");
+            lisaaNappi.disabled = false;
+        }
+    }
+
+    lisaaNappi.addEventListener("click", function () {
+        lataa(seuraava);
     });
+    if (hakukentta) {
+        hakukentta.addEventListener("input", paivita);
+    }
 
-    naytaLista(tulokset)
-});
+    lataa(null);
+}
+
+const asiakasTiedot = document.getElementById("asiakas-tiedot");
+
+async function lataaAsiakas() {
+    asiakasTiedot.className = "";
+    asiakasTiedot.textContent = "Ladataan seuran tietoja…";
+    const url = new URL(API + "/customer");
+    url.searchParams.set("customer", ASIAKAS);
+    url.searchParams.set("lang", "fi");
+    try {
+        const data = await haeUudelleenyrityksella(url, asiakasTiedot);
+        document.getElementById("asiakas-otsikko").textContent = data.company ?? "Seura";
+        const rivit = [];
+        if (data.town) rivit.push(data.town);
+        (data.hours ?? []).forEach(function (h) {
+            rivit.push(h.days + " " + h.open + "–" + h.close);
+        });
+        asiakasTiedot.textContent = rivit.join(" · ") || "Seuran tietoja ei ole saatavilla.";
+    } catch (virhe) {
+        asiakasTiedot.className = "virhe";
+        asiakasTiedot.textContent = "Seuran tietoja ei voitu ladata. ";
+        const nappi = document.createElement("button");
+        nappi.type = "button";
+        nappi.textContent = "Yritä uudelleen";
+        nappi.addEventListener("click", lataaAsiakas);
+        asiakasTiedot.appendChild(nappi);
+    }
+}
+
+if (asiakasTiedot) {
+    lataaAsiakas();
 }
 
 
