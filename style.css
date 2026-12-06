@@ -71,6 +71,7 @@ header h1 {
   top: -130px;
   left: 1px; 
   width: 50px; 
+  height: auto;
 }
 
 nav {
