@@ -33,3 +33,10 @@ Kirjoitin suurimman osan koodista, korjasin virheet vihjeiden perusteella ja tes
 - Parametrin nimi ja globaali muuttuja voivat mennä sekaisin (varjostus).
 - Lomakkeen tarkistukset tehdään `submit`-kuuntelijassa, ja `novalidate` tarvitaan omien viestien näyttämiseen.
 - Pienikin kirjoitusvirhe `id`:ssä tai CSS-valitsimessa estää toiminnan.
+
+
+### Live tehtävä
+    - Ai auttoi minua luomaan `reviews.js`-tiedoston luominen ja JavaScript-koodin hiomiseen apua.
+    - Toiminnallisuuden testaamista.
+
+    
