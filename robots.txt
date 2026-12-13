@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snowleopard-l.github.io/web-kurssi/sitemap.xml
