@@ -7,7 +7,7 @@ Lighthouse: Mobile, Performance.
 
 | | Ennen | Jälkeen |
 |---|---|---|
-| Siirretty (transferred) | 1,9 Mt | 10,4 kt |
+| Siirretty (transferred) | 1,9 Mb | 10,4 kb |
 | Pyynnöt | 5 | 4 |
 | Lighthouse Performance | 99 | 99 |
 | LCP | 1,5 s | 1,5 s |
@@ -18,7 +18,7 @@ Lighthouse: Mobile, Performance.
 
 - Etusivun kuva: snow_leopard_1920x1080.png (1920 × 1080 px PNG, näytetään 50 px leveänä) → snow-leopard-120.webp (120 px leveä WebP)
 - width- ja height-attribuutit kuvaan ja `height: auto` CSS:ään, jotta sisältö ei hypi (CLS)
-- Sivusto toimii ilman JavaScriptiä: ottelukalenterilla on varasisältö, hakukenttä ja ilmoittautumislomake piilotetaan ilman JS:ää (`no-js`-luokka), ja lomakkeen viereen on lisätty ohje ottaa yhteyttä seuran yhteyshenkilöön
+- Sivusto toimii ilman JavaScriptiä: ottelukalenterilla on varasisältö, hakukenttä ja ilmoittautumislomake piilotetaan ilman JS:ää, ja lomakkeen viereen on lisätty ohje ottaa yhteyttä seuran yhteyshenkilöön
 
 ## Mikä muutos auttoi eniten
 

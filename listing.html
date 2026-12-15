@@ -13,55 +13,62 @@
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="icon" type="image/webp" href="snow-leopard-120.webp">
     <link rel="stylesheet" href="style.css">
-    <script src="form.js" defer></script>
+    <script src="form.js" type="module"></script>
 </head>
 
 <body>
 
+    <a class="skip" href="#main">Siirry sisältöön</a>
+
     <header>
         <h1><a id="ensimmainen" href="index.html">LAPUAN LEPAKOT</a></h1>
         <nav>
-    <a href="index.html">Etusivu</a>
-    <a href="contact.html">Ottelut</a>
-    <a href="about.html">Tulokset</a>
-    <a href="listing.html">Harjoitukset</a>
-</nav>
+            <a href="index.html">Etusivu</a>
+            <a href="contact.html">Ottelut</a>
+            <a href="about.html">Tulokset</a>
+            <a href="listing.html">Ottelukalenteri</a>
+        </nav>
     </header>
 
+    <main id="main" tabindex="-1">
+        <section id="asiakas">
+            <h2 id="asiakas-otsikko">Seura</h2>
+            <p id="asiakas-tiedot" role="status">
+                Lapuan Lepakot ry, Lapua. Yhteyshenkilö: Jari Hietala.
+            </p>
+        </section>
 
-    <main>
-<section id="asiakas">
-    <h2 id="asiakas-otsikko">Seura</h2>
-    <p id="asiakas-tiedot" role="status">
-        Lapuan Lepakot ry, Lapua. Yhteyshenkilö: Jari Hietala.
-    </p>
-</section>
+        <section id="harjoitukset">
+            <h2>Ottelukalenteri</h2>
 
-<section id="harjoitukset">
-    <h2>Ottelukalenteri</h2>
+            <div class="vain-js">
+                <label for="haku">Hae ottelua:</label>
+                <input type="text" id="haku" placeholder="Joukkue, vastustaja tai paikka..">
 
-    <div class="vain-js">
-        <label for="haku">Hae ottelua:</label>
-        <input type="text" id="haku" placeholder="Joukkue, vastustaja tai paikka..">
-    </div>
+                <label for="joukkuesuodatin">Joukkue:</label>
+                <select id="joukkuesuodatin">
+                    <option value="">Kaikki joukkueet</option>
+                </select>
+            </div>
 
-    <p id="tila" role="status"></p>
+            <p id="tila" role="status"></p>
 
-    <div id="harjoituslista">
-        <p>
-            Ottelukalenteri tarvitsee JavaScriptin. Tulevat ottelut löytyvät
-            myös sivulta <a href="contact.html">Ottelut</a>.
-        </p>
-    </div>
+            <div id="harjoituslista">
+                <p>
+                    Jos kalenteri ei näy, tulevat ottelut löytyvät
+                    myös sivulta <a href="contact.html">Ottelut</a>.
+                </p>
+            </div>
 
-    <button type="button" id="lisaa" hidden>Näytä lisää</button>
-</section>
-
-
+            <button type="button" id="lisaa" hidden>Näytä lisää</button>
+        </section>
     </main>
 
     <footer>
         <p>Lapuan Lepakot ry © 2026</p>
+        <p>Yhteyshenkilö: Jari Hietala<br>
+        Puhelin: 1321231412<br>
+        Sähköposti: jarihietala@EXAMPLE.com</p>
     </footer>
 
 </body>

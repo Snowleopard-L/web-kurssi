@@ -1,15 +1,24 @@
 
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lapuan Lepakot</title>
+    <title>Salibandyseura Lapualla - Lapuan Lepakot</title>
+    <meta name="description" content="Lapuan Lepakot on lapualainen salibandyseura, joka tarjoaa liikunnan iloa junioreille sekä aikuisille.">
+    <meta property="og:title" content="Salibandyseura Lapualla - Lapuan Lepakot">
+    <meta property="og:description" content="Lapuan Lepakot on lapualainen salibandyseura, joka tarjoaa liikunnan iloa junioreille sekä aikuisille.">
+    <meta property="og:image" content="https://snowleopard-l.github.io/web-kurssi/share.jpg">
+    <meta property="og:url" content="https://snowleopard-l.github.io/web-kurssi/">
+    <meta property="og:type" content="website">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="icon" type="image/webp" href="snow-leopard-120.webp">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    <a class="skip" href="#main">Siirry sisältöön</a>
 
     <header>
         
@@ -19,7 +28,7 @@
     <a href="index.html">Etusivu</a>
     <a href="contact.html">Ottelut</a>
     <a href="about.html">Tulokset</a>
-    <a href="listing.html">Harjoitukset</a>
+    <a href="listing.html">Ottelukalenteri</a>
 </nav>
 
        
@@ -28,34 +37,31 @@
     <img src="snow-leopard-120.webp" alt="Lumileopardi" width="120" height="68" decoding="async" class="top-left-img">
     </div>
 
-    <main>
+    <main id="main" tabindex="-1">
 
         <section id="etusivu">
             <h2>Tervetuloa Lapuan Lepakoihin!</h2>
             <p>
                 Lapuan Lepakot on lapualainen salibandyseura.
-                Tarjoamme liikunnan iloa junioreille sekä aikuisille.
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto officiis perferendis earum eum quisquam deleniti, suscipit, incidunt laborum necessitatibus magni quam sunt soluta rerum? Asperiores id minima voluptatum voluptates molestiae!</p>
-
-
-                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ratione, quod necessitatibus! Quam sint enim ab omnis culpa sapiente reiciendis suscipit est, soluta quis sed maxime voluptatibus corporis corrupti dignissimos nemo.</p>
-                
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem perferendis debitis praesentium obcaecati suscipit quia commodi sed, sapiente modi temporibus deserunt reiciendis optio neque, assumenda ratione dolores quod animi ipsum!</p>
+                Tarjoamme liikunnan iloa junioreille sekä aikuisille.</p>
 
             
         </section>
 
 
+
         <section id="reviews">
             <h2>Asiakkaiden arvostelut</h2>
 
-            <label>
+            <label class="vain-js">
                 <input type="checkbox" id="high-rating-filter">
                 Näytä vain 4–5 tähden arvostelut
             </label>
 
+            <p id="review-status" role="status"></p>
+
             <div id="review-list">
-                
+                <p>Arvostelujen näyttäminen tarvitsee JavaScriptin.</p>
             </div>
         </section>
 
@@ -64,8 +70,11 @@
     </main>
     <footer>
         <p>Lapuan Lepakot ry © 2026</p>
+        <br>Yhteyshenkilö: Jari Hietala<br>
+        Puhelin: 1321231412<br>
+        Sähköposti: jarihietala@EXAMPLE.com<br/>
     </footer>
-    <script src="reviews.js"></script>
+    <script src="reviews.js" type="module"></script>
 
 </body>
 </html>

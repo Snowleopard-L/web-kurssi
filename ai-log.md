@@ -19,10 +19,14 @@ Claude ohjasi poistamaan `onsubmit`-attribuutin ja käyttämään `submit`-tapah
 Käytin `localStorage`-tallennusta etunimelle ja näytän sivun avautuessa viestin "Tervetuloa takaisin". Sain Claudelta mallin, ja sovelsin sen omaan koodiini. Popover on tehty HTML:n `popover`- ja `popovertarget`-attribuuteilla ilman JavaScriptiä, ja nappi on oikea `<button>`.
 
 **5. CSS**
-Tein ja parantelin `style.css`-tiedostoa Clauden ja ChatGPT:n avulla. Claudelta kysyin, miksi virheviestin väri ei muuttunut. Se löysi kirjoitusvirheen `#messsage` (kolme s-kirjainta) ja ehdotti luokkia `.virhe` ja `.onnistui`, joiden väri asetetaan JavaScriptillä (`msg.className`). [Lisää: mitä ChatGPT:llä tein CSS:ssä.]
+Tein ja parantelin `style.css`-tiedostoa Clauden ja ChatGPT:n avulla. Claudelta kysyin, miksi virheviestin väri ei muuttunut. Se löysi kirjoitusvirheen `#messsage` (kolme s-kirjainta) ja ehdotti luokkia `.virhe` ja `.onnistui`, joiden väri asetetaan JavaScriptillä (`msg.className`).
 
 **6. Git ja GitHub**
 Kysyin Claudelta, miten projekti siirretään läppäriltä pääkoneelle. Sain ohjeet Gitin asennukseen, asetuksiin, `git clone` -komentoon sekä `add`/`commit`/`push`-työnkulkuun. Korjasin itse virheet (`git config` puuttui komennosta, kulmasulut PowerShellissä, väärä kansio `web` / `web-kurssi`).
+
+Pyysin: E5-muutokset ja saavutettavuuskorjaukset tiedostoihini.
+Tekoäly teki: lorem ipsumin poisto, kontrasti-, fokus- ja ruudunlukijakorjaukset.
+
 
 ### Mitä tein itse
 Kirjoitin suurimman osan koodista, korjasin virheet vihjeiden perusteella ja testasin sivun selaimessa.

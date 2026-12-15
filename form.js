@@ -5,6 +5,7 @@ const lista = document.getElementById("harjoituslista");
 const tila = document.getElementById("tila");
 const hakukentta = document.getElementById("haku");
 const lisaaNappi = document.getElementById("lisaa");
+const joukkueSuodatin = document.getElementById("joukkuesuodatin");
 
 function odota(ms) {
     return new Promise(function (valmis) { setTimeout(valmis, ms); });
@@ -20,6 +21,7 @@ async function haeJSON(url) {
     }
     return res.json();
 }
+
 async function haeUudelleenyrityksella(url, tilaElementti, yritykset = 3) {
     for (let yritys = 1; ; yritys++) {
         try {
@@ -39,6 +41,7 @@ if (lista) {
     let kaikki = [];
     let seuraava = null;
     let kokonaismaara = 0;
+    let virhe = false;
 
     function rakennaOsoite(cursor) {
         const url = new URL(API + "/items");
@@ -85,11 +88,48 @@ if (lista) {
         return kortti;
     }
 
+    function paivitaJoukkueet() {
+        if (!joukkueSuodatin) return;
+        const joukkueet = [...new Set(kaikki.map(function (o) { return o.team; }).filter(Boolean))].sort();
+        const nykyiset = Array.from(joukkueSuodatin.options).slice(1).map(function (o) { return o.value; });
+        const sama = joukkueet.length === nykyiset.length &&
+            joukkueet.every(function (j, i) { return j === nykyiset[i]; });
+
+        if (!sama) {
+            const tallennettu = localStorage.getItem("joukkueSuodatin") || "";
+            const valittu = joukkueSuodatin.value || tallennettu;
+
+            joukkueSuodatin.textContent = "";
+
+            const kaikkiOpt = document.createElement("option");
+            kaikkiOpt.value = "";
+            kaikkiOpt.textContent = "Kaikki joukkueet";
+            joukkueSuodatin.appendChild(kaikkiOpt);
+
+            joukkueet.forEach(function (j) {
+                const opt = document.createElement("option");
+                opt.value = j;
+                opt.textContent = j;
+                joukkueSuodatin.appendChild(opt);
+            });
+
+            joukkueSuodatin.value = joukkueet.includes(valittu) ? valittu : "";
+        }
+    }
+
     function paivita() {
+        if (virhe && kaikki.length === 0) return;
+
+        paivitaJoukkueet();
+
         const hakusana = hakukentta ? hakukentta.value.toLowerCase() : "";
+        const valittuJoukkue = joukkueSuodatin ? joukkueSuodatin.value : "";
+
         const naytettavat = kaikki.filter(function (ottelu) {
             const teksti = [ottelu.team, ottelu.opponent, ottelu.venue].join(" ").toLowerCase();
-            return teksti.includes(hakusana);
+            const hakusanaOsuu = teksti.includes(hakusana);
+            const joukkueOsuu = !valittuJoukkue || ottelu.team === valittuJoukkue;
+            return hakusanaOsuu && joukkueOsuu;
         });
 
         lista.textContent = "";
@@ -112,7 +152,7 @@ if (lista) {
 
     async function lataa(cursor) {
         lista.setAttribute("aria-busy", "true");
-        lisaaNappi.disabled = true;
+        lisaaNappi.setAttribute("aria-disabled", "true");
         tila.textContent = "Ladataan otteluita…";
         tila.className = "";
         try {
@@ -120,23 +160,40 @@ if (lista) {
             kaikki = kaikki.concat(sivu.items ?? []);
             seuraava = sivu.next ?? null;
             kokonaismaara = sivu.total ?? kaikki.length;
+            virhe = false;
             paivita();
-        } catch (virhe) {
+        } catch (virheObj) {
+            virhe = true;
             tila.textContent = "Otteluita ei voitu ladata. Tarkista yhteys ja yritä uudelleen.";
             tila.className = "virhe";
             lisaaNappi.textContent = "Yritä uudelleen";
             lisaaNappi.hidden = false;
         } finally {
             lista.removeAttribute("aria-busy");
-            lisaaNappi.disabled = false;
+            lisaaNappi.removeAttribute("aria-disabled");
         }
     }
 
-    lisaaNappi.addEventListener("click", function () {
-        lataa(seuraava);
+    lisaaNappi.addEventListener("click", async function () {
+        if (lisaaNappi.getAttribute("aria-disabled") === "true") return;
+        const ennen = lista.querySelectorAll("article").length;
+        await lataa(seuraava);
+        const uusi = lista.querySelectorAll("article")[ennen];
+        if (lisaaNappi.hidden && uusi) {
+            uusi.tabIndex = -1;
+            uusi.focus();
+        }
     });
+
     if (hakukentta) {
         hakukentta.addEventListener("input", paivita);
+    }
+
+    if (joukkueSuodatin) {
+        joukkueSuodatin.addEventListener("change", function () {
+            localStorage.setItem("joukkueSuodatin", joukkueSuodatin.value);
+            paivita();
+        });
     }
 
     lataa(null);
@@ -159,7 +216,7 @@ async function lataaAsiakas() {
             rivit.push(h.days + " " + h.open + "–" + h.close);
         });
         asiakasTiedot.textContent = rivit.join(" · ") || "Seuran tietoja ei ole saatavilla.";
-    } catch (virhe) {
+    } catch (virheObj) {
         asiakasTiedot.className = "virhe";
         asiakasTiedot.textContent = "Seuran tietoja ei voitu ladata. ";
         const nappi = document.createElement("button");
@@ -174,7 +231,6 @@ if (asiakasTiedot) {
     lataaAsiakas();
 }
 
-
 const lomake = document.getElementById("ilmoittautumislomake");
 const msg = document.getElementById("message");
 const etunimi = document.getElementById("fname");
@@ -182,70 +238,68 @@ const puuttuvaEtunimi = document.getElementById("fname-virhe");
 const sukunimi = document.getElementById("lname");
 const puuttuvaSukunimi = document.getElementById("lname-virhe");
 const sahkoposti = document.getElementById("email");
-const puuttuvaSahkoposti = document.getElementById("email-virhe")
+const puuttuvaSahkoposti = document.getElementById("email-virhe");
 const joukkue = document.getElementById("joukkue");
-const puuttuvaJoukkue = document.getElementById("joukkue-virhe")
+const puuttuvaJoukkue = document.getElementById("joukkue-virhe");
 
-if (lomake){
-lomake.addEventListener("submit", function (event) {
-    event.preventDefault();
-    msg.textContent = "";
-    puuttuvaEtunimi.textContent = "";
-    puuttuvaSukunimi.textContent = "";
-    puuttuvaSahkoposti.textContent ="";
-    puuttuvaJoukkue.textContent = "";
+if (lomake) {
+    lomake.addEventListener("submit", function (event) {
+        event.preventDefault();
+        msg.textContent = "";
+        puuttuvaEtunimi.textContent = "";
+        puuttuvaSukunimi.textContent = "";
+        puuttuvaSahkoposti.textContent = "";
+        puuttuvaJoukkue.textContent = "";
 
-    etunimi.removeAttribute('aria-invalid');
-    sukunimi.removeAttribute('aria-invalid');
-    sahkoposti.removeAttribute('aria-invalid');
-    joukkue.removeAttribute('aria-invalid');
+        etunimi.removeAttribute("aria-invalid");
+        sukunimi.removeAttribute("aria-invalid");
+        sahkoposti.removeAttribute("aria-invalid");
+        joukkue.removeAttribute("aria-invalid");
 
-
-    if (etunimi.value.trim() === "") {
-    puuttuvaEtunimi.textContent = "Etunimi puuttuu";
-    etunimi.setAttribute('aria-invalid', 'true');
-    etunimi.focus();
-    msg.className = "virhe";
-    return;
-}
-    if (sukunimi.value.trim() === "") {
-    puuttuvaSukunimi.textContent = "Sukunimi puuttuu";
-    sukunimi.setAttribute('aria-invalid', 'true');
-    sukunimi.focus();
-    msg.className = "virhe"
-    return;
-    }
-    if (sahkoposti.value.trim() === "") {
-        puuttuvaSahkoposti.textContent = "Sähköposti puuttuu";
-        sahkoposti.setAttribute('aria-invalid', 'true');
-        sahkoposti.focus();
-        msg.className = "virhe"
-        return;
-
-    }
-    if (!sahkoposti.value.includes("@",) || !sahkoposti.value.includes(".")) {
-        puuttuvaSahkoposti.textContent = "Sähköposti osoitteesta puuttuu @ tai . ";
-        sahkoposti.setAttribute('aria-invalid', 'true');
-        sahkoposti.focus();
-        msg.className = "virhe"
-        return;
-    }
-    if (joukkue.value.trim() === "") {
-        puuttuvaJoukkue.textContent = "Joukkue pitää valita";
-        joukkue.setAttribute('aria-invalid', 'true');
-        joukkue.focus();
-        msg.className = "virhe"
-        return;
-    }
-    msg.textContent = `Kiitos ${etunimi.value.trim()} ${sukunimi.value.trim()} ilmoittautumisestasi!`;
-    msg.className = "onnistui"
-    localStorage.setItem("ilmoittautunut", etunimi.value.trim());
-});
+        if (etunimi.value.trim() === "") {
+            puuttuvaEtunimi.textContent = "Etunimi puuttuu";
+            etunimi.setAttribute("aria-invalid", "true");
+            etunimi.focus();
+            msg.className = "virhe";
+            return;
+        }
+        if (sukunimi.value.trim() === "") {
+            puuttuvaSukunimi.textContent = "Sukunimi puuttuu";
+            sukunimi.setAttribute("aria-invalid", "true");
+            sukunimi.focus();
+            msg.className = "virhe";
+            return;
+        }
+        if (sahkoposti.value.trim() === "") {
+            puuttuvaSahkoposti.textContent = "Sähköposti puuttuu";
+            sahkoposti.setAttribute("aria-invalid", "true");
+            sahkoposti.focus();
+            msg.className = "virhe";
+            return;
+        }
+        if (!sahkoposti.value.includes("@") || !sahkoposti.value.includes(".")) {
+            puuttuvaSahkoposti.textContent = "Sähköposti osoitteesta puuttuu @ tai . ";
+            sahkoposti.setAttribute("aria-invalid", "true");
+            sahkoposti.focus();
+            msg.className = "virhe";
+            return;
+        }
+        if (joukkue.value.trim() === "") {
+            puuttuvaJoukkue.textContent = "Joukkue pitää valita";
+            joukkue.setAttribute("aria-invalid", "true");
+            joukkue.focus();
+            msg.className = "virhe";
+            return;
+        }
+        msg.textContent = `Pyyntö on valmis, ${etunimi.value.trim()} ${sukunimi.value.trim()}. Huomaa: tietoja ei vielä lähetetä eteenpäin.`;
+        msg.className = "onnistui";
+        localStorage.setItem("ilmoittautunut", etunimi.value.trim());
+    });
 }
 
 const tallennettu = localStorage.getItem("ilmoittautunut");
 
 if (tallennettu && msg) {
     msg.textContent = "Tervetuloa takaisin, " + tallennettu;
-    msg.className = "onnistui"
+    msg.className = "onnistui";
 }
