@@ -300,6 +300,15 @@ header :focus-visible {
         align-items: flex-end;
     }
 
+    #review-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+.arvostelu {
+    margin-bottom: 0;
+}
+
     #harjoitukset .vain-js label {
         margin-top: 0;
     }
@@ -319,4 +328,34 @@ header :focus-visible {
     .kortti {
         margin-bottom: 0;
     }
+}
+
+/* Moderni CSS: container query ja :has() */
+main {
+    container-type: inline-size;
+}
+
+@container (min-width: 700px) {
+    #review-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .arvostelu {
+        margin-bottom: 0;
+    }
+}
+
+label:has(input:checked) {
+    font-weight: bold;
+}
+
+.arvostelu:has([aria-label="5 / 5 tähteä"]) {
+    border: 2px solid var(--kulta);
+}
+
+form:has([aria-invalid="true"]) button[type="submit"] {
+    outline: 3px solid var(--virhe);
+    outline-offset: 2px;
 }
