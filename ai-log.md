@@ -28,6 +28,11 @@ Pyysin: E5-muutokset ja saavutettavuuskorjaukset tiedostoihini.
 Tekoäly teki: lorem ipsumin poisto, kontrasti-, fokus- ja ruudunlukijakorjaukset.
 
 
+Lopputyö: grade5.md (container query ja :has())
+
+Kysyin tekoälyltä, miten container query ja :has() kannattaa lisätä tähän sivuun niin, että ne eivät riko validoitia tai saavutettavuutta. Sain ehdotukset säännöistä ja sijoitin ne style.css:n loppuun. Testasin, että arvostelut menevät kahdeksi sarakkeeksi leveällä näytöllä ja että virhetilanteen reunus toimii lomakkeella.
+
+
 ### Mitä tein itse
 Kirjoitin suurimman osan koodista, korjasin virheet vihjeiden perusteella ja testasin sivun selaimessa.
 
