@@ -7,6 +7,10 @@ Etusivulle lisättiin asiakkaiden arvostelut, jotka haetaan rajapinnasta ja jotk
 Ilmoittautumislomake ei lähetä tietoja eteenpäin, koska taustapalvelinta ei ole. Se validoi kentät, näyttää virheilmoitukset ja muistaa käyttäjän selaimessa.
 Yhteystiedot jäivät paikkamerkkeihin, koska asiakkaalta ei saatu oikeaa sähköpostia eikä puhelinnumeroa.
 
+Mitä käyttäjätesti näytti:
+
+Minulle ei ollut tullut käyttäjätestausraportteja omasta sivustostani Moodleen 17.12. mennessä. Tein kuitenkin itse vertaiskäytettävyystestit kolmelle muulle sivustolle (peer/-kansio), ja niiden pohjalta huomasin, mitä asioita käyttäjät yleensä etsivät ja mitkä asiat voivat mennä pieleen.
+
 Omalle sivustolleni tein itse tarkistukset:
 - Testasin sivuston puhelimella ja pöytäkoneella.
 - Tarkistin, että lomake näyttää virheet ja estää lähetyksen, jos kenttiä puuttuu.
@@ -19,6 +23,8 @@ Korjaukset, jotka tein itse havaintojeni perusteella:
 - Korjasin 404-sivun linkit absoluuttisiksi, jotta ne toimivat syvemmältäkin polulta (commit 047f1bb).
 - Lisäsin varasisältöä about- ja listing-sivuille, jotta ne kertovat jotain myös ilman JavaScriptiä (commit 047f1bb).
 - Tein asettelusta responsiivisen, jotta se muuttuu puhelimen ja pöytäkoneen välillä (commit 047f1bb).
+
+Miksi jätin ehdotuksen tekemättä: En saanut käyttäjätestiraportteja omasta sivustostani, joten en voinut arvioida käyttäjien ehdotuksia erikseen. Jos raportit tulevat myöhemmin, ne kannattaa lukea ja lisätä tähän tiedostoon.
 
 
  Tunnetut ongelmat ja jatko

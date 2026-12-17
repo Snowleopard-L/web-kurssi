@@ -1,5 +1,5 @@
 
-#grade5.md – Container query ja :has()
+grade5.md – Container query ja :has()
 Valitsin tekniikaksi modernin CSS:n container queryt ja :has()-valitsimen. Kurssin demossa 04 oli tästä esimerkki, ja halusin kokeilla sitä omalla sivustolla.
 Missä se on
 - style.css (tiedoston lopussa olevat säännöt)
