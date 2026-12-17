@@ -7,6 +7,20 @@ Etusivulle lisättiin asiakkaiden arvostelut, jotka haetaan rajapinnasta ja jotk
 Ilmoittautumislomake ei lähetä tietoja eteenpäin, koska taustapalvelinta ei ole. Se validoi kentät, näyttää virheilmoitukset ja muistaa käyttäjän selaimessa.
 Yhteystiedot jäivät paikkamerkkeihin, koska asiakkaalta ei saatu oikeaa sähköpostia eikä puhelinnumeroa.
 
+Omalle sivustolleni tein itse tarkistukset:
+- Testasin sivuston puhelimella ja pöytäkoneella.
+- Tarkistin, että lomake näyttää virheet ja estää lähetyksen, jos kenttiä puuttuu.
+- Tarkistin, että sivusto toimii ilman JavaScriptiä.
+- Ajoin axe DevToolsin ja korjasin löytyneet saavutettavuusasiat.
+
+Korjaukset, jotka tein itse havaintojeni perusteella:
+- Lisäsin skip-linkin ja fokusreunuksen (commit 047f1bb).
+- Lisäsin aria-attribuutit lomakkeeseen ja virhetiloihin (commit 047f1bb).
+- Korjasin 404-sivun linkit absoluuttisiksi, jotta ne toimivat syvemmältäkin polulta (commit 047f1bb).
+- Lisäsin varasisältöä about- ja listing-sivuille, jotta ne kertovat jotain myös ilman JavaScriptiä (commit 047f1bb).
+- Tein asettelusta responsiivisen, jotta se muuttuu puhelimen ja pöytäkoneen välillä (commit 047f1bb).
+
+
  Tunnetut ongelmat ja jatko
 - Yhteystiedot ovat paikkamerkkejä. Asiakkaan pitää toimittaa oikea sähköposti ja puhelin.
 - Ilmoittautumislomake ei lähetä tietoja palvelimelle. Jos halutaan oikea vastaanotto, tarvitaan taustapalvelin tai lomakepalvelu.
