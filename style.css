@@ -279,3 +279,44 @@ header :focus-visible {
 .skip:focus {
     top: 1rem;
 }
+@media (min-width: 768px) {
+    nav {
+        justify-content: center;
+    }
+
+    main {
+        padding: var(--valit) calc(var(--valit) * 2);
+    }
+
+    section {
+        padding: calc(var(--valit) * 1.5);
+    }
+
+    #harjoitukset .vain-js {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        align-items: flex-end;
+    }
+
+    #harjoitukset .vain-js label {
+        margin-top: 0;
+    }
+
+    #harjoitukset .vain-js input[type="text"],
+    #harjoitukset .vain-js select {
+        width: 250px;
+        margin-top: 0;
+    }
+
+    #harjoituslista {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+    }
+
+    .kortti {
+        margin-bottom: 0;
+    }
+}

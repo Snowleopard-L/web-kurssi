@@ -7,12 +7,13 @@ Lighthouse: Mobile, Performance.
 
 | | Ennen | Jälkeen |
 |---|---|---|
-| Siirretty (transferred) | 1,9 Mb | 10,4 kb |
+| Siirretty (transferred) | 1,9 MB | 10,4 kB |
 | Pyynnöt | 5 | 4 |
 | Lighthouse Performance | 99 | 99 |
 | LCP | 1,5 s | 1,5 s |
 | CLS | 0 | 0 |
 
+Siirretty data väheni 1,9 MB:stä 10,4 kB:hen, ja pyyntöjä on yksi vähemmän.
 
 ## Mitä muutin
 
@@ -23,4 +24,4 @@ Lighthouse: Mobile, Performance.
 ## Mikä muutos auttoi eniten
 
 Kuvan pienentäminen. Alkuperäinen kuva oli iso PNG, vaikka sitä näytetään vain 50 px leveänä.
-Siirretty data väheni 1,9 Mt:sta 10,4 kt:hen, ja pyyntöjä on yksi vähemmän.
+Siirretty data väheni 1,9 MB:sta 10,4 kB:hen, ja pyyntöjä on yksi vähemmän.
